@@ -110,6 +110,11 @@ def optimize():
 # ---------------------------------------------------------------------------
 
 if __name__ == "__main__":
+    host = "0.0.0.0"
     port = int(os.getenv("PORT", 5000))
-    print(f"\n  >> PromptForge running -> http://localhost:{port}\n")
-    app.run(debug=True, port=port, use_reloader=True)
+    # Enable debug mode locally, disable in production (Railway/cloud)
+    is_prod = "PORT" in os.environ and os.getenv("PORT") != "5000"
+    debug = not is_prod
+    
+    print(f"\n  >> PromptForge running -> http://{host}:{port}\n")
+    app.run(host=host, port=port, debug=debug)
