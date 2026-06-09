@@ -1,0 +1,410 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PromptForge — AI Prompt Optimizer</title>
+  <meta name="description" content="Transform your basic prompts into professional, high-quality AI instructions using expert prompt-engineering principles." />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ─── NAVBAR ─── -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#" class="nav-logo">
+        <div class="nav-logo-icon">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+          </svg>
+        </div>
+        <span class="nav-logo-text">PromptForge</span>
+      </a>
+
+      <div class="nav-links">
+        <a href="#optimizer" class="nav-link">Optimizer</a>
+        <a href="#how-it-works" class="nav-link">How It Works</a>
+        <a href="#history-section" class="nav-link">History</a>
+        <a href="#examples-section" class="nav-link">Examples</a>
+      </div>
+
+      <div class="nav-actions">
+        <div class="api-status" id="apiStatus">
+          <span class="api-dot"></span>
+          <span class="api-label">Checking...</span>
+        </div>
+        <a href="#optimizer" class="btn btn-primary btn-sm">Try Now →</a>
+      </div>
+
+      <button class="nav-hamburger" id="navHamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+
+    <!-- Mobile menu -->
+    <div class="nav-mobile" id="navMobile">
+      <a href="#optimizer" class="nav-link">Optimizer</a>
+      <a href="#how-it-works" class="nav-link">How It Works</a>
+      <a href="#history-section" class="nav-link">History</a>
+      <a href="#examples-section" class="nav-link">Examples</a>
+    </div>
+  </nav>
+
+  <!-- ─── HERO ─── -->
+  <section class="hero" id="home">
+    <!-- Animated blobs -->
+    <div class="blob blob-1"></div>
+    <div class="blob blob-2"></div>
+    <div class="blob blob-3"></div>
+    <div class="noise"></div>
+
+    <div class="container">
+      <div class="hero-inner">
+        <div class="hero-eyebrow">
+          <span class="eyebrow-dot"></span>
+          AI Prompt Engineering
+        </div>
+        <h1 class="hero-title">
+          Write Prompts That<br>
+          <span class="gradient-text">Actually Work.</span>
+        </h1>
+        <p class="hero-subtitle">
+          Paste any rough prompt and get a precision-engineered version back —
+          scored, explained, and ready to use in seconds.
+        </p>
+        <div class="hero-cta">
+          <a href="#optimizer" class="btn btn-primary btn-lg">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            Optimize My Prompt
+          </a>
+          <a href="#how-it-works" class="btn btn-ghost btn-lg">See How It Works</a>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-item">
+            <div class="stat-value" data-target="7">0</div>
+            <div class="stat-label">Engineering Principles</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-value" data-target="7">0</div>
+            <div class="stat-label">Categories</div>
+          </div>
+          <div class="stat-divider"></div>
+          <div class="stat-item">
+            <div class="stat-value" id="totalOptimizedStat" data-target="0">0</div>
+            <div class="stat-label">Prompts Optimized</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── HOW IT WORKS ─── -->
+  <section class="how-it-works" id="how-it-works">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Process</div>
+        <h2 class="section-title">How PromptForge Works</h2>
+        <p class="section-subtitle">Seven battle-tested prompt engineering principles applied in seconds.</p>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">01</div>
+          <div class="step-icon">🎯</div>
+          <h3 class="step-title">Clarify Objective</h3>
+          <p class="step-desc">Makes your goal crystal-clear and removes any ambiguity.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">02</div>
+          <div class="step-icon">📚</div>
+          <h3 class="step-title">Add Context</h3>
+          <p class="step-desc">Injects the background information the model truly needs.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">03</div>
+          <div class="step-icon">👥</div>
+          <h3 class="step-title">Define Audience</h3>
+          <p class="step-desc">Specifies exactly who the output is intended for.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">04</div>
+          <div class="step-icon">📐</div>
+          <h3 class="step-title">Output Format</h3>
+          <p class="step-desc">States the expected structure — list, code, essay, JSON.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">05</div>
+          <div class="step-icon">🔬</div>
+          <h3 class="step-title">Improve Specificity</h3>
+          <p class="step-desc">Replaces vague language with concrete, actionable details.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">06</div>
+          <div class="step-icon">✂️</div>
+          <h3 class="step-title">Remove Ambiguity</h3>
+          <p class="step-desc">Eliminates words and phrases with multiple interpretations.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-num">07</div>
+          <div class="step-icon">🎭</div>
+          <h3 class="step-title">Assign Role</h3>
+          <p class="step-desc">Uses role-play where it genuinely improves the output.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── OPTIMIZER ─── -->
+  <section class="optimizer-section" id="optimizer">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Optimizer</div>
+        <h2 class="section-title">Optimize Your Prompt</h2>
+        <p class="section-subtitle">Paste a rough prompt. Get back a professional one.</p>
+      </div>
+
+      <div class="optimizer-grid">
+
+        <!-- LEFT: Input -->
+        <div class="input-panel">
+          <div class="panel-header">
+            <div class="panel-title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg>
+              Your Prompt
+            </div>
+            <div class="panel-meta" id="inputMeta">0 words · 0 chars</div>
+          </div>
+
+          <textarea
+            id="promptInput"
+            class="prompt-textarea"
+            placeholder="Example: Write a blog post about climate change.
+
+Even the roughest idea works — PromptForge will transform it into something powerful."
+            rows="10"
+            spellcheck="true"
+          ></textarea>
+
+          <div class="input-controls">
+            <div class="category-select-wrap">
+              <label for="categorySelect" class="category-label">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><line x1="7" y1="7" x2="7.01" y2="7"/></svg>
+                Category
+              </label>
+              <select id="categorySelect" class="category-select">
+                <!-- Populated by JS -->
+              </select>
+            </div>
+
+            <div class="action-btns">
+              <button id="clearBtn" class="btn btn-ghost" title="Clear">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6"/><path d="M14 11v6"/></svg>
+                Clear
+              </button>
+              <button id="optimizeBtn" class="btn btn-primary" disabled>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+                <span id="optimizeBtnText">Optimize Prompt</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Example chips -->
+          <div class="examples-strip" id="examplesSection">
+            <div class="strip-label">Quick examples →</div>
+            <div class="example-chips" id="exampleChips">
+              <!-- Populated by JS -->
+            </div>
+          </div>
+        </div>
+
+        <!-- RIGHT: Results -->
+        <div class="result-panel" id="resultPanel">
+
+          <!-- Empty state -->
+          <div class="empty-state" id="emptyState">
+            <div class="empty-icon">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <div class="empty-title">Ready to Optimize</div>
+            <div class="empty-desc">Enter your prompt on the left and click <strong>Optimize Prompt</strong> to see the magic.</div>
+          </div>
+
+          <!-- Loading state -->
+          <div class="loading-state hidden" id="loadingState">
+            <div class="loader-ring"></div>
+            <div class="loader-text">Analyzing your prompt...</div>
+            <div class="loader-sub" id="loaderSubtext">Applying 7 engineering principles</div>
+          </div>
+
+          <!-- Results -->
+          <div class="results hidden" id="results">
+
+            <!-- Score bar -->
+            <div class="score-header">
+              <div class="score-gauge-wrap">
+                <svg class="score-gauge" viewBox="0 0 120 120" id="scoreGaugeSVG">
+                  <circle class="gauge-track" cx="60" cy="60" r="48" />
+                  <circle class="gauge-fill" cx="60" cy="60" r="48" id="gaugeFill" />
+                  <text x="60" y="55" class="gauge-value" id="gaugeValue">0</text>
+                  <text x="60" y="70" class="gauge-label">SCORE</text>
+                </svg>
+              </div>
+              <div class="score-meta">
+                <div class="score-tier" id="scoreTier">—</div>
+                <div class="score-desc" id="scoreDesc">Original prompt quality</div>
+                <div class="result-stats" id="resultStats"></div>
+              </div>
+              <div class="result-actions">
+                <button class="icon-btn" id="copyBtn" title="Copy optimized prompt">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                </button>
+                <button class="icon-btn" id="downloadBtn" title="Download as .txt">
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Tabs -->
+            <div class="tabs">
+              <button class="tab active" data-tab="optimized">✨ Optimized</button>
+              <button class="tab" data-tab="analysis">🔍 Analysis</button>
+              <button class="tab" data-tab="compare">🔄 Compare</button>
+            </div>
+
+            <!-- Tab: Optimized -->
+            <div class="tab-content active" id="tab-optimized">
+              <div class="optimized-box" id="optimizedText"></div>
+              <div class="optimized-footer" id="optimizedFooter"></div>
+            </div>
+
+            <!-- Tab: Analysis -->
+            <div class="tab-content" id="tab-analysis">
+              <div class="analysis-grid">
+                <div>
+                  <div class="analysis-heading">
+                    <span class="analysis-icon warning">⚠</span>
+                    Why It Was Weak
+                  </div>
+                  <ul class="bullet-list" id="explanationList"></ul>
+                </div>
+                <div>
+                  <div class="analysis-heading">
+                    <span class="analysis-icon tip">💎</span>
+                    Level-Up Tips
+                  </div>
+                  <ul class="bullet-list" id="suggestionList"></ul>
+                </div>
+              </div>
+            </div>
+
+            <!-- Tab: Compare -->
+            <div class="tab-content" id="tab-compare">
+              <div class="compare-grid">
+                <div class="compare-card before">
+                  <div class="compare-label">
+                    <span class="compare-dot red"></span>
+                    Original
+                  </div>
+                  <div class="compare-text" id="compareOriginal"></div>
+                </div>
+                <div class="compare-card after">
+                  <div class="compare-label">
+                    <span class="compare-dot green"></span>
+                    Optimized
+                  </div>
+                  <div class="compare-text" id="compareOptimized"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /optimizer-grid -->
+    </div>
+  </section>
+
+  <!-- ─── EXAMPLES ─── -->
+  <section class="examples-section" id="examples-section">
+    <div class="container">
+      <div class="section-header">
+        <div class="section-eyebrow">Examples</div>
+        <h2 class="section-title">Starter Prompts</h2>
+        <p class="section-subtitle">Click any card to load it into the optimizer.</p>
+      </div>
+      <div class="examples-grid" id="examplesGrid">
+        <!-- Populated by JS -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── HISTORY ─── -->
+  <section class="history-section" id="history-section">
+    <div class="container">
+      <div class="section-header-row">
+        <div>
+          <div class="section-eyebrow">Session</div>
+          <h2 class="section-title" style="margin:0">Optimization History</h2>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="clearHistoryBtn" style="display:none">
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/></svg>
+          Clear All
+        </button>
+      </div>
+      <div id="historyEmpty" class="history-empty">
+        <div class="history-empty-icon">🕐</div>
+        <div>Your optimization history will appear here.</div>
+      </div>
+      <div class="history-grid" id="historyGrid"></div>
+    </div>
+  </section>
+
+  <!-- ─── FOOTER ─── -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="footer-brand">
+          <div class="footer-logo">
+            <div class="nav-logo-icon">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/>
+              </svg>
+            </div>
+            <span class="footer-logo-text">PromptForge</span>
+          </div>
+          <p class="footer-tagline">Professional AI Prompt Engineering Tool</p>
+        </div>
+
+        <div class="footer-links-group">
+          <div class="footer-col">
+            <div class="footer-col-title">Tool</div>
+            <a href="#optimizer" class="footer-link">Optimizer</a>
+            <a href="#how-it-works" class="footer-link">How It Works</a>
+            <a href="#examples-section" class="footer-link">Examples</a>
+          </div>
+          <div class="footer-col">
+            <div class="footer-col-title">Resources</div>
+            <a href="#" class="footer-link">Documentation</a>
+            <a href="#" class="footer-link">API Reference</a>
+            <a href="#" class="footer-link">Changelog</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="footer-copy">© 2026 PromptForge. All rights reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── TOAST ─── -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
