@@ -52,10 +52,15 @@ def static_files(path):
 
 @app.route("/api/health", methods=["GET"])
 def health():
-    model = get_model()
+    try:
+        model = get_model()
+        api_key_loaded = model is not None
+    except Exception:
+        api_key_loaded = False
+
     return jsonify({
         "status": "ok",
-        "api_key_loaded": model is not None,
+        "api_key_loaded": api_key_loaded,
     })
 
 
@@ -74,11 +79,12 @@ def categories():
 
 @app.route("/api/optimize", methods=["POST"])
 def optimize():
-    model = get_model()
-    if model is None:
+    try:
+        model = get_model()
+    except ValueError as exc:
         return jsonify({
-            "error": "GEMINI_API_KEY not configured. "
-                     "Create a .env file with GEMINI_API_KEY=your_key"
+            "error": "GEMINI_API_KEY is not configured. "
+                     "Please add it in your Railway dashboard 'Variables' tab."
         }), 503
 
     data = request.get_json(silent=True) or {}

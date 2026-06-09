@@ -32,16 +32,18 @@ CATEGORY_CONTEXT: dict[str, str] = {
 # Gemini client initialisation
 # ---------------------------------------------------------------------------
 
-def init_gemini() -> genai.GenerativeModel | None:
+def init_gemini() -> genai.GenerativeModel:
     """
     Initialise and return the Gemini GenerativeModel client.
 
     Returns:
-        A configured GenerativeModel instance, or None if the API key is missing.
+        A configured GenerativeModel instance.
+    Raises:
+        ValueError: If the GEMINI_API_KEY environment variable is missing.
     """
     api_key = os.getenv("GEMINI_API_KEY", "").strip()
     if not api_key:
-        return None
+        raise ValueError("GEMINI_API_KEY environment variable is missing or empty.")
     genai.configure(api_key=api_key)
     return genai.GenerativeModel("gemini-2.5-flash")
 
